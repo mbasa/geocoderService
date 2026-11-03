@@ -6,6 +6,10 @@ Web Service front-end for pgGeocoder
 ![Alt text](img/screenshot.png?raw=true)
 
 
+### Requirements
+* Java 17 or later
+* Tomcat 11 (Jakarta EE 11 / Servlet 6.1) when deploying the WAR to an application server
+
 ### Build
 Use Maven to create a WAR file by:
 
@@ -27,11 +31,13 @@ To view the Swagger API List page
 http://localhost:8080/geocoderService/
 ```
 
+This redirects to `/geocoderService/swagger-ui/index.html`. The OpenAPI definition is at `/geocoderService/v3/api-docs/springshop-public`.
+
 ### Deploy
 
 * **With an Application Server**
 
-  Copy the created WAR file into the [TomcatDir]/webapps directory and start Tomcat. 
+  Copy the created WAR file into the [TomcatDir]/webapps directory of a Tomcat 11 installation and start Tomcat. 
   Then edit the properties file for the correct database connection settings.
 
 * **Stand-alone**

@@ -46,7 +46,8 @@ public class ApplicationListController {
     }
     
     @GetMapping(value="/{todofuken}",produces = "application/json;charset=UTF-8")
-    public String listShikuchoson(@PathVariable @Parameter(required = true, description = "都道府県") String todofuken) {
+    public String listShikuchoson(@PathVariable @Parameter(
+            required = true, description = "都道府県")String todofuken) {
         
         StringBuffer sb = new StringBuffer();
         String ret = (String) custRepository.listShikuchoson(todofuken);
@@ -61,8 +62,8 @@ public class ApplicationListController {
     @GetMapping(value="/{todofuken}/{shikuchoson}",
             produces = "application/json;charset=UTF-8")
     public String listOoaza(
-            @PathVariable @Parameter(required = true, description = "都道府県") String todofuken,
-            @PathVariable @Parameter(required = true, description = "市区町村") String shikuchoson) {
+            @PathVariable @Parameter(required = true, description = "都道府県")String todofuken,
+            @PathVariable @Parameter(required = true, description = "市区町村")String shikuchoson) {
         
         StringBuffer sb = new StringBuffer();
         String ret = (String) custRepository.listOoaza(todofuken,shikuchoson);
@@ -77,9 +78,9 @@ public class ApplicationListController {
     @GetMapping(value="/{todofuken}/{shikuchoson}/{ooaza}",
             produces = "application/json;charset=UTF-8")
     public String listBanchi(
-            @PathVariable @Parameter(required = true, description = "都道府県") String todofuken,
-            @PathVariable @Parameter(required = true, description = "市区町村") String shikuchoson,
-            @PathVariable @Parameter(required = true, description = "大字名") String ooaza) {
+            @PathVariable @Parameter(required = true, description = "都道府県")String todofuken,
+            @PathVariable @Parameter(required = true, description = "市区町村")String shikuchoson,
+            @PathVariable @Parameter(required = true, description = "大字名")String ooaza) {
         
         StringBuffer sb = new StringBuffer();
         String ret = (String) custRepository.listBanchi(todofuken,

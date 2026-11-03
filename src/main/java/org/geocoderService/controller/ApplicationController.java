@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-//import io.swagger.annotations.ApiParam;
 import io.swagger.v3.oas.annotations.Parameter;
 
 /**
@@ -44,7 +43,7 @@ public class ApplicationController {
     @GetMapping(value="/geocode/geojson/{address}",
             produces = "application/json;charset=UTF-8")
     public String geocodeGeoJson(@PathVariable
-    @Parameter(required = true, description = "Address to be Geocoded") String address) {
+            @Parameter(required = true, description = "Address to be Geocoded") String address) {
         
         GeocoderResultBean gcb = custRepository.geocodeAddress(address);
         
@@ -65,7 +64,8 @@ public class ApplicationController {
             jaddr.append("\"chiban\":\"").
                 append(gcb.getChiban()).append("\",");
             jaddr.append("\"go\":\"").
-                append(gcb.getGo()).append("\"},");
+                    append(gcb.getGo()).append("\",");
+            jaddr.append("\"meshcode\":\"").append(gcb.getMeshcode()).append("\"},");
             jaddr.append("\"geometry\":{");
             jaddr.append("\"type\":\"Point\",");
             jaddr.append("\"coordinates\": [");
@@ -84,7 +84,7 @@ public class ApplicationController {
     @GetMapping(value="/geocode/json/{address}",
             produces = "application/json;charset=UTF-8")
     public Map<String,Object> geocodeJson(@PathVariable
-    @Parameter(required = true, description = "Address to be Geocoded") String address) {
+            @Parameter(required = true, description = "Address to be Geocoded") String address) {
         
         GeocoderResultBean grb = new GeocoderResultBean();
         grb = custRepository.geocodeAddress(address);
@@ -120,10 +120,10 @@ public class ApplicationController {
             @PathVariable @Parameter(required = true, description = "Longitude") double lon,
             @PathVariable @Parameter(required = true, description = "Latitude") double lat,
             @PathVariable @Parameter(required = true, description = "Distance(m)") double dist
-    // @RequestParam(required=false,defaultValue="true" ) @ApiParam(required=false,example="true" ) boolean useaddr,
-    // @RequestParam(required=false,defaultValue="false") @ApiParam(required=false,example="false") boolean details,
-    // @RequestParam(required=false) @ApiParam(required=false ) String category,
-    // @RequestParam(required=false) @ApiParam(required=false ) String owner
+    // @RequestParam(required=false,defaultValue="true" ) @Parameter(required=false,example="true" ) boolean useaddr,
+    // @RequestParam(required=false,defaultValue="false") @Parameter(required=false,example="false") boolean details,
+    // @RequestParam(required=false) @Parameter(required=false ) String category,
+    // @RequestParam(required=false) @Parameter(required=false ) String owner
             ) {
         
         GeocoderResultBean grb = new GeocoderResultBean();
