@@ -18,7 +18,7 @@ import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * 説明： Redirects "/" to "/swagger-ui.html"
+ * 説明： Redirects "/" to "/swagger-ui/index.html"
  *
  */
 @Configuration
@@ -53,7 +53,7 @@ public class IndexController implements WebMvcConfigurer  {
     
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
-        registry.addRedirectViewController("/", "/swagger-ui.html");
+        registry.addRedirectViewController("/", "/swagger-ui/index.html");
     }
 
 }

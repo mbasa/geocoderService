@@ -11,7 +11,7 @@ package org.geocoderService.repository;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import org.geocoderService.bean.GeocoderResultBean;
 import org.slf4j.Logger;
@@ -200,7 +200,7 @@ public class CustomRepository {
     
     public Object listShikuchoson( String todofuken ) {
         String sql = "with tt as (select code,todofuken,shikuchoson,lat,lon "
-                + "from pggeocoder.address_s where todofuken = ? order by code) "
+                + "from pggeocoder.address_s where todofuken = ?1 order by code) "
                 + "select cast(array_to_json(array_agg(tt)) as text) from tt";
         
         Object retVal = entityManager.createNativeQuery(sql)
@@ -212,7 +212,7 @@ public class CustomRepository {
     
     public Object listOoaza( String todofuken, String shikuchoson ) {
         String sql = "with tt as (select code,todofuken,shikuchoson,ooaza,lat,lon "
-                + "from pggeocoder.address_o where todofuken = ? and shikuchoson = ? "
+                + "from pggeocoder.address_o where todofuken = ?1 and shikuchoson = ?2 "
                 + "order by code) select cast(array_to_json(array_agg(tt)) "
                 + "as text) from tt;";
         
@@ -229,8 +229,8 @@ public class CustomRepository {
         
         String sql = "with tt as (select todofuken,shikuchoson,"
                 + "ooaza,chiban as banchi, lat,lon "
-                + "from pggeocoder.address_c where todofuken = ? and shikuchoson = ? "
-                + "and ooaza = ? order by chiban::::numeric) "
+                + "from pggeocoder.address_c where todofuken = ?1 and shikuchoson = ?2 "
+                + "and ooaza = ?3 order by cast(chiban as numeric)) "
                 + "select cast(array_to_json(array_agg(tt)) "
                 + "as text) from tt;";
 
@@ -249,8 +249,8 @@ public class CustomRepository {
         String sql = "with tt as (select todofuken,shikuchoson,"
                 + "ooaza,chiban as banchi, go, lat,lon "
                 + "from pggeocoder.address_g where "
-                + "todofuken = ? and shikuchoson = ? "
-                + "and ooaza = ? and chiban = ? order by chiban::::numeric) "
+                + "todofuken = ?1 and shikuchoson = ?2 "
+                + "and ooaza = ?3 and chiban = ?4 order by cast(chiban as numeric)) "
                 + "select cast(array_to_json(array_agg(tt)) "
                 + "as text) from tt;";
         
